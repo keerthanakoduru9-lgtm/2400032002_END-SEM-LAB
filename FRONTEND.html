@@ -1,0 +1,45 @@
+class CourseRegistration {
+    constructor() {
+        this.courses = [];
+    }
+
+    addCourse(courseName) {
+        this.courses.push(courseName);
+        console.log(`Course added: ${courseName}`);
+    }
+
+    listCourses() {
+        console.log("Registered Courses:");
+        this.courses.forEach((c, i) => console.log(`${i + 1}. ${c}`));
+    }
+}
+
+class EventCalendar {
+    constructor() {
+        this.events = [];
+    }
+
+    addEvent(eventName, date) {
+        this.events.push({ eventName, date });
+        console.log(`Event added: ${eventName} on ${date}`);
+    }
+
+    listEvents() {
+        console.log("Upcoming Events:");
+        this.events.forEach((e, i) =>
+            console.log(`${i + 1}. ${e.eventName} - ${e.date}`)
+        );
+    }
+}
+
+const course = new CourseRegistration();
+course.addCourse("Data Structures");
+course.addCourse("Web Development");
+course.listCourses();
+
+console.log("--------------------------------");
+
+const calendar = new EventCalendar();
+calendar.addEvent("Orientation", "2025-01-10");
+calendar.addEvent("Hackathon", "2025-02-05");
+calendar.listEvents();
